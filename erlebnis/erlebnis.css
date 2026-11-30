@@ -1,0 +1,27 @@
+/* Scroll-Story: Auto wird beim Scrollen außen und innen gewaschen */
+#erlebnis{--ey:#e6cf72;position:relative;height:620vh;background:#0b0d0c;color:#f3f0e7}
+#erlebnis .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0b0d0c}
+#erlebnis .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:15% 55%;will-change:clip-path}
+#erlebnis #e-turn,#erlebnis #e-idirty{opacity:0}
+#erlebnis .shade{position:absolute;inset:0;background:linear-gradient(90deg,#0b0d0cd9 0%,#0b0d0c80 32%,#0b0d0c00 60%);pointer-events:none}
+#erlebnis .wipe{position:absolute;top:0;bottom:0;width:3px;left:0;background:#fff;box-shadow:0 0 18px 6px #ffffffb0,0 0 60px 20px #9be7ff55;opacity:0;pointer-events:none;will-change:transform}
+#erlebnis .cap{position:absolute;left:max(5vw,18px);top:50%;transform:translateY(-50%);max-width:min(520px,80vw);opacity:0;pointer-events:none}
+#erlebnis .cap p.k{margin:0 0 12px;color:var(--ey);font-weight:bold;font-size:13px;letter-spacing:.5px}
+#erlebnis .cap h2{margin:0 0 14px;font:400 clamp(38px,6.2vw,76px)/1.04 Georgia,'Times New Roman',serif;color:#f3f0e7}
+#erlebnis .cap h2 span{color:var(--ey)}
+#erlebnis .cap p.s{margin:0;color:#d7d8cf;font-size:17px;max-width:420px}
+#erlebnis .cap a.e-go{display:inline-block;margin-top:22px;background:var(--ey);color:#101110;font-weight:bold;padding:14px 20px;text-decoration:none}
+#erlebnis .hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);color:#a9aba2;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:opacity .3s}
+#erlebnis .hint i{width:1px;height:34px;background:linear-gradient(var(--ey),transparent);animation:edrop 1.6s infinite}
+@keyframes edrop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+#erlebnis .ki{position:absolute;right:max(4vw,14px);bottom:14px;font-size:11px;color:#ffffff80}
+#erlebnis .bar{position:absolute;left:0;bottom:0;height:2px;background:var(--ey);width:0}
+@media(min-width:761px){#erlebnis #e-c3,#erlebnis #e-c4,#erlebnis #e-c5{top:70px;transform:none}}
+@media(max-width:760px){
+ #erlebnis .pic{top:max(270px,36svh);bottom:auto;height:62vw;-webkit-mask-image:linear-gradient(180deg,#0000,#000 14%,#000 86%,#0000);mask-image:linear-gradient(180deg,#0000,#000 14%,#000 86%,#0000);object-position:98% 50%}
+ #erlebnis .shade{background:linear-gradient(180deg,#0b0d0ce6 0%,#0b0d0c66 38%,#0b0d0c00 60%)}
+ #erlebnis .cap{top:48px;transform:none}
+ #erlebnis .cap h2{font-size:clamp(34px,10vw,44px)}
+ #erlebnis .cap p.s{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){#erlebnis .hint i{animation:none}}
