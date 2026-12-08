@@ -1,0 +1,18 @@
+name: M8 HD-Bilder holen
+on:
+  push:
+    branches: [m8-hd-assets]
+    paths: [.github/workflows/m8-assets.yml]
+permissions:
+  contents: write
+jobs:
+  holen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sfL -o /tmp/m8.zip "https://d2ol7oe51mr4n9.cloudfront.net/user_3NADxIfJ8HP3K4Y3I7F65deZHLt/d5d6048f-2661-4b98-ba7b-f477689ea42b.zip"
+          unzip -oq /tmp/m8.zip -d .
+          git rm -q --cached .github/workflows/m8-assets.yml && rm .github/workflows/m8-assets.yml
+          git config user.name "github-actions[bot]"; git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add -A erlebnis && git commit -qm "M8: hochskalierte Bilder (Higgsfield) – 1920/2560 Standbilder, 960/1280/1920 Frames" && git push
