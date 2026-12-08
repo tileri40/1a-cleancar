@@ -5,10 +5,10 @@ const clean=$('clean'),dirty=$('dirty'),wipe=$('wipe'),bar=$('bar'),hint=$('hint
 const caps=[1,2,3,4,5].map(i=>$('c'+i));
 const tctx=turn.getContext('2d'),NF=96,ND=82,B='/erlebnis/',CX=[0.643, 0.643, 0.643, 0.6422, 0.6422, 0.6418, 0.641, 0.6402, 0.6387, 0.6375, 0.6355, 0.6344, 0.6316, 0.6297, 0.6273, 0.6254, 0.6227, 0.6199, 0.6172, 0.6145, 0.6117, 0.6102, 0.607, 0.6039, 0.6, 0.5949, 0.5891, 0.5836, 0.5789, 0.5738, 0.5691, 0.5648, 0.5602, 0.5555, 0.55, 0.5438, 0.5375, 0.5332, 0.5301, 0.5262, 0.523, 0.5215, 0.5203, 0.518, 0.5152, 0.5137, 0.5117, 0.5098, 0.5074, 0.5059, 0.5055, 0.5039, 0.5023, 0.5016, 0.5004, 0.4996, 0.4984, 0.4973, 0.5016, 0.4984, 0.4938, 0.491, 0.4883, 0.4855, 0.4824, 0.4797, 0.4766, 0.4738, 0.4711, 0.468, 0.4656, 0.4637, 0.4602, 0.457, 0.4551, 0.4551, 0.4535, 0.4527, 0.4512, 0.45, 0.4496, 0.4508, 0.4512, 0.4527, 0.452, 0.4535, 0.4539, 0.4543, 0.4555, 0.4559, 0.4562, 0.4578, 0.4594, 0.4605, 0.4625, 0.4637];
 const FR=[];let loaded=false,lastF=-1,lastPos=-1,drewOk=false;
-const SM=innerWidth<=760,SUF=SM?'-m':'',FW=SM?640:1280,FH=SM?360:720;
+const SM=innerWidth<=760,HD=!SM&&innerWidth*Math.min(devicePixelRatio||1,2)>1700,SUF=SM?'-m':HD?'-hd':'',FW=SM?960:HD?1920:1280,FH=FW*9/16;
 const ok=im=>im&&im.complete&&im.naturalWidth>0;
 // Standbilder sofort und mit Vorrang laden
-[dirty,clean,idirty,iclean].forEach((im,i)=>{im.loading='lazy';if(i<2)im.fetchPriority='high';if(!im.getAttribute('src'))im.src=im.dataset.src});
+[dirty,clean,idirty,iclean].forEach((im,i)=>{im.loading='lazy';if(i<2)im.fetchPriority='high';if(!im.getAttribute('src'))im.src=HD?im.dataset.src.replace('.webp','-2560.webp'):im.dataset.src});
 function load(){if(loaded)return;loaded=true;
   const all=[];for(let i=0;i<NF;i++)all.push(['dreh',i,i]);for(let i=0;i<ND;i++)all.push(['tuer',i,NF+i]);
   // grob nach fein: erst jedes 16., dann 8., 4., 2., 1. Bild
